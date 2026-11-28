@@ -1,6 +1,6 @@
 # print-post-electron — estado del proyecto
 
-**Versión:** 1.2.1 · **Fase:** producción (servicio local de impresión térmica para RestaurantesWeb, PanaderiApp y retail)
+**Versión:** 1.3.0 · **Fase:** producción (servicio local de impresión térmica para RestaurantesWeb, PanaderiApp y retail)
 
 ## Stack
 

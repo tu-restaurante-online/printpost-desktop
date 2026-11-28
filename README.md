@@ -189,7 +189,10 @@ Recibo con precio unitario por ítem. Apto para comercios y farmacias.
 }
 ```
 
-Opcionales: `customer`, `payment_type`, `discount`, `tax`, `font_size`, `employee`.
+Opcionales: `customer`, `payment_type`, `discount`, `tax`, `font_size`, `employee`, `title`, `footer`.
+
+- `title`: reemplaza la palabra del encabezado (`Recibo`). Ej.: `"Proforma"` imprime `Proforma 001`.
+- `footer`: reemplaza `Gracias por su compra!`. Varias líneas separadas por `\n` (ej. `"Válida hasta: 05/12/2026\nSin valor fiscal"`).
 
 ---
 

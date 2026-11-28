@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.3.0 — 2026-11-28
+
+### Agregado
+- `recibo_tienda`: campos opcionales `title` (reemplaza "Recibo" en el encabezado, ej. "Proforma") y `footer` (reemplaza "Gracias por su compra!", varias líneas con `\n`). Lo usa eshop_v2 (≥ 2.1.0) para proformas y recibos de pago.
+
+### Compatibilidad
+- Sin `title` ni `footer` el ticket sale igual que en v1.2.1. Las demás plantillas no cambian.
+- Un sistema que ya mandara `title` o `footer` en `recibo_tienda` (antes se ignoraban) ahora los verá impresos.
+
 ## v1.2.1 — 2026-11-04
 
 ### Agregado

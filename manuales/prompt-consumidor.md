@@ -87,6 +87,7 @@ Imprime `ticket` y después `comanda` con el mismo body. Obligatorios: `sale_num
 
 ### `recibo_tienda` — Retail / farmacia
 Obligatorios: `sale_number`, `details` (con `unit_price`).
+Opcionales (desde v1.3.0): `title` reemplaza "Recibo" en el encabezado (ej. `"Proforma"`) y `footer` reemplaza "Gracias por su compra!" (varias líneas con `\n`). Versiones anteriores los ignoran.
 ```json
 {
   "template": "recibo_tienda",
