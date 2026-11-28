@@ -5,6 +5,9 @@
 ### Agregado
 - `recibo_tienda`: campos opcionales `title` (reemplaza "Recibo" en el encabezado, ej. "Proforma") y `footer` (reemplaza "Gracias por su compra!", varias líneas con `\n`). Lo usa eshop_v2 (≥ 2.1.0) para proformas y recibos de pago.
 
+### Corregido
+- La ventana mostraba "PrintPost v1.2.0" fijo en el título y el encabezado; ahora toma la versión de `package.json` (`app.getVersion()` vía IPC `app:version`).
+
 ### Compatibilidad
 - Sin `title` ni `footer` el ticket sale igual que en v1.2.1. Las demás plantillas no cambian.
 - Un sistema que ya mandara `title` o `footer` en `recibo_tienda` (antes se ignoraban) ahora los verá impresos.
