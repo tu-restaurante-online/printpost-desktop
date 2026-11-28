@@ -53,6 +53,9 @@ try {
 
 // --- Handlers IPC ---
 
+// Versión de package.json (la muestra la UI en el título)
+ipcMain.handle('app:version', () => app.getVersion());
+
 ipcMain.handle('config:get', () => {
     return appConfig;
 });

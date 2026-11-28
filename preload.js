@@ -6,6 +6,7 @@ contextBridge.exposeInMainWorld('api', {
     setConfig: (partial) => ipcRenderer.invoke('config:set', partial),
     getPrinters: () => ipcRenderer.invoke('printers:list'),
     getUsbDevices: () => ipcRenderer.invoke('usb:list'),
+    getVersion: () => ipcRenderer.invoke('app:version'),
 });
 
 window.addEventListener('DOMContentLoaded', () => {
@@ -16,4 +17,10 @@ window.addEventListener('DOMContentLoaded', () => {
     for (const dependency of ['chrome', 'node', 'electron']) {
         replaceText(`${dependency}-version`, process.versions[dependency]);
     }
+
+    // Versión de la app (package.json) en el título de la ventana y el encabezado
+    ipcRenderer.invoke('app:version').then((version) => {
+        document.title = `PrintPost v${version}`;
+        replaceText('app-version', `v${version}`);
+    });
 });
