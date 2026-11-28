@@ -1,5 +1,8 @@
 # Daily
 
+## 2026-11-28
+- [feature] recibo_tienda: campos opcionales `title` y `footer` (proformas y recibos de pago de eshop_v2); sin los campos imprime igual que antes
+
 ## 2026-11-04
 - [feature] Cierre de caja detallado: subtotal por corte de billete y TOTAL CORTES al pie
 - [bugfix] Advertencia y fuga de memoria al cerrar impresora LibUSB; arreglos de escpos-usb guardados con patch-package

@@ -1,5 +1,10 @@
 # Changelog
 
+## Sin publicar
+
+### Agregado
+- `recibo_tienda`: campos opcionales `title` (reemplaza "Recibo" en el encabezado, ej. "Proforma") y `footer` (reemplaza "Gracias por su compra!", varias líneas con `\n`). Sin los campos imprime igual que antes. Lo usa eshop_v2 para proformas y recibos de pago.
+
 ## v1.2.1 — 2026-11-04
 
 ### Agregado

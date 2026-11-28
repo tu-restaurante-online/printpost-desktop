@@ -516,7 +516,7 @@ async function printInventory(data, printerConfig) {
 }
 
 async function printStoreReceipt(data, printerConfig) {
-    const { company_name, sale_number, customer, details, discount, tax, payment_type, font_size: raw_font_size, employee } = data;
+    const { company_name, sale_number, customer, details, discount, tax, payment_type, font_size: raw_font_size, employee, title, footer } = data;
 
     if (!sale_number || !details) {
         console.log('Formato de datos incorrecto');
@@ -530,7 +530,7 @@ async function printStoreReceipt(data, printerConfig) {
         printer
             .align('ct').style('B').size(0, 0 + fontSize).text(company_name)
             .size(0, 0 + fontSize)
-            .align('ct').style('B').text(`Recibo ${sale_number}`)
+            .align('ct').style('B').text(`${title || 'Recibo'} ${sale_number}`)
             .style('NORMAL')
             .align('lt');
 
@@ -582,8 +582,11 @@ async function printStoreReceipt(data, printerConfig) {
             printer.align('rt').style('NORMAL').text(`Pago: ${payment_type}`);
         }
 
-        printer
-            .align('ct').style('NORMAL').text('Gracias por su compra!');
+        // `footer` (opcional) reemplaza el agradecimiento; admite varias líneas separadas por \n
+        // (ej. proforma: "Válida hasta ..."). Sin el campo se imprime el texto de siempre.
+        const footerLines = footer ? `${footer}`.split('\n').filter((line) => line.trim() !== '') : ['Gracias por su compra!'];
+        printer.align('ct').style('NORMAL');
+        footerLines.forEach((line) => printer.text(line));
 
         if (employee) {
             printer.tableCustom([
