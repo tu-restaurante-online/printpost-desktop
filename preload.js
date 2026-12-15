@@ -22,5 +22,9 @@ window.addEventListener('DOMContentLoaded', () => {
     ipcRenderer.invoke('app:version').then((version) => {
         document.title = `PrintPost v${version}`;
         replaceText('app-version', `v${version}`);
+        // Pie: versión + fecha del build (o "dev" en `npm start`)
+        ipcRenderer.invoke('app:build').then((build) => {
+            replaceText('app-build', `v${version} · build ${build}`);
+        });
     });
 });

@@ -56,6 +56,15 @@ try {
 // Versión de package.json (la muestra la UI en el título)
 ipcMain.handle('app:version', () => app.getVersion());
 
+// Fecha del build (build-info.json lo genera forge al empaquetar). Sin archivo = desarrollo.
+ipcMain.handle('app:build', () => {
+    try {
+        return JSON.parse(fs.readFileSync(path.join(__dirname, 'build-info.json'), 'utf-8')).builtAt || 'dev';
+    } catch {
+        return 'dev';
+    }
+});
+
 ipcMain.handle('config:get', () => {
     return appConfig;
 });
