@@ -1,5 +1,8 @@
 # Daily
 
+## 2026-12-09
+- [feature] Sucursal impresa en recibo, ticket, comanda, recibo de tienda y cierre de caja (`branch_name`); sin el campo imprime igual que antes
+
 ## 2026-11-28
 - [bugfix] La UI mostraba v1.2.0 fijo: el título y el encabezado toman la versión de package.json
 - [feature] recibo_tienda: campos opcionales `title` y `footer` (proformas y recibos de pago de eshop_v2); sin los campos imprime igual que antes

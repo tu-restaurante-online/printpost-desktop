@@ -101,9 +101,11 @@ Modos de conexión:
 
 Config persiste en disco via IPC. Ruta: `app.getPath('userData')/config.json`.
 
-### Regla crítica: NO tocar
+### Regla crítica: templates = contrato compartido
 
-Las funciones de template (`printRecipe`, `printTicket`, `printComanda`, `printCloseBox`, `printInventory`, `printStoreReceipt`) **no se modifican**. El adapter debe ser transparente para ellas.
+El adapter debe ser transparente para las funciones de template (`printRecipe`, `printTicket`, `printComanda`, `printCloseBox`, `printInventory`, `printStoreReceipt`): un cambio de conexión no las toca.
+
+Las plantillas solo cambian cuando cambia el contrato de impresión, y entonces el mismo cambio va en PrintPOS Android (`printpos-app`) y en la app Flutter (`app/`). Todo campo nuevo es opcional: sin él, el ticket sale igual que antes (ej. `branch_name`, `title`, `footer`). Documentarlo en `manuales/prompt-consumidor.md`.
 
 ---
 

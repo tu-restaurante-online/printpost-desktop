@@ -135,6 +135,26 @@ function isTrue(value) {
     return value === true || value === 1 || value === '1' || value === 'true';
 }
 
+// Sucursal donde se generó la venta (`branch_name`, RestaurantesWeb ISSUE-172). Vacío si no viene:
+// los clientes viejos y otros sistemas no la mandan, y entonces no se imprime la línea.
+function branchNameOf(data) {
+    return `${data.branch_name ?? ''}`.trim();
+}
+
+// El cierre de caja de la web manda el usuario como "Juan - Casa matriz" además de `branch_name`.
+// Con la sucursal en su propia línea, se saca del usuario para no repetirla.
+function userWithoutBranch(user, branch) {
+    const suffix = ` - ${branch}`;
+    return branch && `${user}`.endsWith(suffix) ? `${user}`.slice(0, -suffix.length) : user;
+}
+
+// Línea "Sucursal: X" centrada, en letra normal. No imprime nada sin sucursal.
+function printBranchLine(printer, branch) {
+    if (branch) {
+        printer.size(0, 0).style('NORMAL').align('ct').text(`Sucursal: ${branch}`);
+    }
+}
+
 // Compatibilidad hacia atrás: si ?ip=... llega en query params, sobrescribe config
 // de disco solo para esa petición (no persiste). `open_drawer` = '1' pide abrir el cajón.
 function getRequestConfig(queryParams) {
@@ -168,8 +188,9 @@ async function printRecipe(data, printerConfig) {
     const adapter = getPrinter(getRequestConfig(printerConfig));
 
     await adapter.print((printer) => {
+        printer.align('ct').style('B').size(0, 0 + fontSize).text(company_name);
+        printBranchLine(printer, branchNameOf(data));
         printer
-            .align('ct').style('B').size(0, 0 + fontSize).text(company_name)
             .size(0, 0 + fontSize)
             .align('ct').style('B')
             .text(`Ticket ${sale_number}`)
@@ -237,7 +258,9 @@ async function printTicket(data, printerConfig) {
     await adapter.print((printer) => {
         printer
             .size(1, 1)
-            .align('ct').style('B').text(company_name)
+            .align('ct').style('B').text(company_name);
+        printBranchLine(printer, branchNameOf(data));
+        printer
             .size(2, 3)
             .align('ct').style('NORMAL').text(`Ticket ${sale_number}`)
             .size(1, 1)
@@ -266,7 +289,10 @@ async function printComanda(data, printerConfig) {
             .size(0, 0 + fontSize)
             .align('ct').style('B')
             .text(`Ticket ${sale_number}`)
-            .text(`${sale_type}${table_number ? ' ' + table_number : ''}`)
+            .text(`${sale_type}${table_number ? ' ' + table_number : ''}`);
+        printBranchLine(printer, branchNameOf(data));
+        printer
+            .size(0, 0 + fontSize)
             .style('NORMAL')
             .align('lt')
             .tableCustom([
@@ -318,12 +344,17 @@ async function printCloseBox(data, printerConfig) {
     }
 
     const adapter = getPrinter(getRequestConfig(printerConfig));
+    const branch = branchNameOf(data);
 
     await adapter.print((printer) => {
         printer
             .align('ct').style('B').size(1, 1).text('CIERRE DE CAJA')
             .size(0, 0).style('NORMAL')
-            .text(`Usuario: ${user}`)
+            .text(`Usuario: ${userWithoutBranch(user, branch)}`);
+        if (branch) {
+            printer.text(`Sucursal: ${branch}`);
+        }
+        printer
             .text(`Fecha: ${date}`)
             .drawLine()
             .style('B')
@@ -527,8 +558,9 @@ async function printStoreReceipt(data, printerConfig) {
     const adapter = getPrinter(getRequestConfig(printerConfig));
 
     await adapter.print((printer) => {
+        printer.align('ct').style('B').size(0, 0 + fontSize).text(company_name);
+        printBranchLine(printer, branchNameOf(data));
         printer
-            .align('ct').style('B').size(0, 0 + fontSize).text(company_name)
             .size(0, 0 + fontSize)
             .align('ct').style('B').text(`${title || 'Recibo'} ${sale_number}`)
             .style('NORMAL')

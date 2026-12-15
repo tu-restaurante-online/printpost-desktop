@@ -35,6 +35,7 @@ Vas a integrar este sistema con **print-post-electron**, un servicio local de im
 | `open_drawer` | bool | `true` abre el cajón junto con la impresión, si está habilitado en el servicio. Sin el campo no se abre. Mandarlo solo al cobrar en efectivo o combinado. |
 | `font_size` | number/string | `0` normal, `1` o `2` más alto. Aplica a recibo, comanda y recibo_tienda. |
 | `employee` | string | Imprime `Atendido por: <nombre>` al pie (recibo, comanda, recibo_tienda). |
+| `branch_name` | string/null | Sucursal de la venta (desde v1.4.0). Imprime `Sucursal: <nombre>` debajo del nombre del negocio (recibo, ticket, recibo_tienda), debajo del tipo de venta (comanda) o debajo del usuario (cierre_caja). Vacío o `null` → sin línea. Versiones anteriores lo ignoran. |
 
 ### Reglas de tipos (importante)
 - En `recibo`, `comanda` y `ticket_comanda`, **`details[].total` debe ser un NÚMERO** (`12.5`, no `"12.50"`). Un string hace fallar la impresión con 500.
@@ -106,6 +107,7 @@ Opcionales (desde v1.3.0): `title` reemplaza "Recibo" en el encabezado (ej. `"Pr
 
 ### `cierre_caja`
 Obligatorios: `user`, `date`. Montos numéricos. `real_amount` opcional: si llega, imprime "Esperado" y "Real".
+Con `branch_name`, si `user` termina en `" - <sucursal>"` (así lo manda RestaurantesWeb) ese sufijo se quita del usuario, porque la sucursal va en su propia línea.
 ```json
 {
   "template": "cierre_caja",
