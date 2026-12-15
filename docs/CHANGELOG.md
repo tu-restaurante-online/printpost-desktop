@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.4.0 — 2026-12-14
+
+### Agregado
+- Campo opcional `branch_name` (RestaurantesWeb ISSUE-172): imprime `Sucursal: <nombre>` debajo del nombre del negocio en `recibo`, `ticket` y `recibo_tienda`, debajo del tipo de venta en `comanda` y debajo del usuario en `cierre_caja`. En el cierre se quita del usuario el sufijo `" - <sucursal>"` que manda la web. Mismas posiciones que PrintPOS Android.
+
+### Mejorado
+- El pie de la ventana muestra la versión y la fecha/hora del build (`v1.4.0 · build 2026-12-14 23:15`), generadas al empaquetar. En desarrollo muestra `dev`. Reemplaza el código fijo `202606200000`, que estaba desactualizado.
+- `CLAUDE.md`: la regla "no tocar templates" pasa a "templates = contrato compartido" (cambian solo con el contrato y en los tres clientes a la vez).
+
+### Compatibilidad
+- Sin `branch_name` (o `null`) todos los tickets salen igual que en v1.3.0.
+
 ## v1.3.0 — 2026-11-28
 
 ### Agregado

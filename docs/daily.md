@@ -1,5 +1,9 @@
 # Daily
 
+## 2026-12-14
+- [mejora] El pie de la ventana muestra versión y fecha del build automáticas (antes un código fijo desactualizado)
+- [feature] Release v1.4.0: sucursal en los tickets + fecha del build en el pie
+
 ## 2026-12-09
 - [feature] Sucursal impresa en recibo, ticket, comanda, recibo de tienda y cierre de caja (`branch_name`); sin el campo imprime igual que antes
 
