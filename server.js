@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const { getPrinter } = require('./printer-adapter');
+const { loadLogo } = require('./logo');
 
 const app = express();
 const port = 3010;
@@ -71,6 +72,13 @@ app.post('/print', async (req, res) => {
         switch (template) {
             case 'recibo':
                 await printRecipe(data, firstConfig);
+                break;
+            case 'recibo_detallado':
+                await printRecipe(data, firstConfig, { detailed: true });
+                break;
+            case 'recibo_detallado_comanda':
+                await printRecipe(data, firstConfig, { detailed: true });
+                await printComanda(data, printerConfig);
                 break;
             case 'ticket':
                 await printTicket(data, firstConfig);
@@ -155,6 +163,17 @@ function printBranchLine(printer, branch) {
     }
 }
 
+// Datos de la sucursal del recibo detallado (RestaurantesWeb ISSUE-225). Cada línea sale solo si viene.
+function printBranchDetails(printer, data) {
+    const clean = value => `${value ?? ''}`.trim();
+    const phone = clean(data.branch_phone);
+    const lines = [clean(data.branch_address), phone && `Tel.: ${phone}`, clean(data.branch_city)].filter(Boolean);
+    if (lines.length) {
+        printer.size(0, 0).style('NORMAL').align('ct');
+        lines.forEach(line => printer.text(line));
+    }
+}
+
 // Compatibilidad hacia atrás: si ?ip=... llega en query params, sobrescribe config
 // de disco solo para esa petición (no persiste). `open_drawer` = '1' pide abrir el cajón.
 function getRequestConfig(queryParams) {
@@ -175,7 +194,10 @@ function getRequestConfig(queryParams) {
 
 // --- Lógica de Plantillas de Impresión ---
 
-async function printRecipe(data, printerConfig) {
+const NOT_FISCAL_LEGEND = 'Este recibo no es un documento fiscal';
+
+// `detailed` (`recibo_detallado`): suma logo, datos de la sucursal y leyenda al pie
+async function printRecipe(data, printerConfig, { detailed = false } = {}) {
     const { company_name, sale_number, payment_type, sale_type, table_number, discount, customer, details, font_size: raw_font_size, employee } = data;
 
     // Validar que la petición contenga el formato de datos correcto
@@ -187,9 +209,17 @@ async function printRecipe(data, printerConfig) {
     const fontSize = !isNaN(raw_font_size) ? parseInt(raw_font_size) : 0;
     const adapter = getPrinter(getRequestConfig(printerConfig));
 
+    const logo = detailed ? await loadLogo(data.logo_url) : null;
+
     await adapter.print((printer) => {
+        if (logo) {
+            printer.align('ct').print(logo).text('');
+        }
         printer.align('ct').style('B').size(0, 0 + fontSize).text(company_name);
         printBranchLine(printer, branchNameOf(data));
+        if (detailed) {
+            printBranchDetails(printer, data);
+        }
         printer
             .size(0, 0 + fontSize)
             .align('ct').style('B')
@@ -236,6 +266,10 @@ async function printRecipe(data, printerConfig) {
             ]);
         } else {
             printer.align('rt').style('NORMAL').text(getDateTime());
+        }
+
+        if (detailed) {
+            printer.size(0, 0).align('ct').style('NORMAL').text('').text(NOT_FISCAL_LEGEND);
         }
 
         printer

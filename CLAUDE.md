@@ -20,6 +20,7 @@ App Electron que actúa como **servicio local de impresión térmica**. Corre un
 main.js              — Proceso principal Electron. Ventana, tray, server, handlers IPC de config.
 preload.js           — Bridge IPC: window.api (getConfig/setConfig/getPrinters/getUsbDevices).
 server.js            — Servidor Express + templates de impresión ESC/POS.
+logo.js              — Logo del recibo detallado: descarga el PNG y lo pasa a blanco y negro.
 printer-adapter.js   — Adapters de conexión (Network, LibUsb, WindowsDriver).
 pages/index.html     — UI: botones de prueba + modal de configuración.
 forge.config.js      — Config de empaquetado con electron-forge.
@@ -67,6 +68,8 @@ printWithDevice(device, fn) → device.open() → printer commands → cut() →
 | Template | Función | Descripción |
 |----------|---------|-------------|
 | `recibo` | `printRecipe()` | Recibo de restaurante |
+| `recibo_detallado` | `printRecipe(…, { detailed: true })` | Recibo con logo (`logo.js`), datos de la sucursal y leyenda no fiscal |
+| `recibo_detallado_comanda` | combo | Recibo detallado + comanda |
 | `ticket` | `printTicket()` | Ticket de orden |
 | `comanda` | `printComanda()` | Comanda de cocina |
 | `ticket_comanda` | combo | Ticket + comanda (dos impresiones) |
@@ -78,7 +81,7 @@ printWithDevice(device, fn) → device.open() → printer commands → cut() →
 
 ---
 
-## Versión actual: v1.4.0 (base v1.2.0 — Multi-conexión)
+## Versión actual: v1.5.0 (base v1.2.0 — Multi-conexión)
 
 Estado en `docs/PROJECT.md`, backlog en `docs/ROADMAP.md`, historial en `docs/CHANGELOG.md`.
 

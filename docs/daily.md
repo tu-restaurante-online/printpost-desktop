@@ -1,5 +1,8 @@
 # Daily
 
+## 2026-12-30
+- [feature] Recibo detallado: logo, dirección, teléfono y ciudad de la sucursal, y leyenda de que no es un documento fiscal
+
 ## 2026-12-14
 - [mejora] El pie de la ventana muestra versión y fecha del build automáticas (antes un código fijo desactualizado)
 - [feature] Release v1.4.0: sucursal en los tickets + fecha del build en el pie

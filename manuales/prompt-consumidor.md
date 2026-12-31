@@ -31,7 +31,7 @@ Vas a integrar este sistema con **print-post-electron**, un servicio local de im
 
 | Campo | Tipo | Notas |
 |---|---|---|
-| `template` | string | `recibo`, `ticket`, `comanda`, `ticket_comanda`, `recibo_tienda`, `cierre_caja`, `inventario`. Si falta o no existe → recibo + comanda. |
+| `template` | string | `recibo`, `recibo_detallado`, `recibo_detallado_comanda`, `ticket`, `comanda`, `ticket_comanda`, `recibo_tienda`, `cierre_caja`, `inventario`. Si falta o no existe → recibo + comanda. |
 | `open_drawer` | bool | `true` abre el cajón junto con la impresión, si está habilitado en el servicio. Sin el campo no se abre. Mandarlo solo al cobrar en efectivo o combinado. |
 | `font_size` | number/string | `0` normal, `1` o `2` más alto. Aplica a recibo, comanda y recibo_tienda. |
 | `employee` | string | Imprime `Atendido por: <nombre>` al pie (recibo, comanda, recibo_tienda). |
@@ -64,6 +64,32 @@ Obligatorios: `sale_number`, `details`.
 }
 ```
 El total impreso = suma de `details[].total` − `discount`.
+
+### `recibo_detallado` y `recibo_detallado_comanda`
+Desde v1.5.0. Es el `recibo` con logo arriba, datos de la sucursal debajo del nombre y "Este recibo no es un documento fiscal" al pie.
+Lleva los mismos campos que `recibo` más estos, todos opcionales (vacío o `null` = no se imprime esa línea):
+
+| Campo | Notas |
+|---|---|
+| `logo_url` | URL http(s) de un **PNG** sin login, hasta 1 MB y 2000×2000. Se achica a 300×200 puntos y se pasa a blanco y negro. Se recuerda por URL: si cambia el logo, cambiar la URL. Si no se puede descargar en 3 s, el recibo sale sin logo. |
+| `branch_address`, `branch_phone`, `branch_city` | Texto. El teléfono sale como `Tel.: <número>`. |
+
+```json
+{
+  "template": "recibo_detallado",
+  "company_name": "Mi Restaurante",
+  "logo_url": "https://ejemplo.com/logo.png",
+  "branch_name": "Casa Matriz",
+  "branch_address": "Av. 6 de Agosto #120",
+  "branch_phone": "70000001",
+  "branch_city": "Trinidad",
+  "sale_number": "001",
+  "details": [ { "product": "Pollo económico", "quantity": 1, "total": 12 } ]
+}
+```
+
+`recibo_detallado_comanda` imprime eso y después la `comanda`, con el mismo body.
+⚠️ Una versión anterior a la 1.5.0, y PrintPOS Android, no conocen estas plantillas: imprimen recibo común + comanda.
 
 ### `ticket` — Ticket de turno (sin items)
 Obligatorios: `sale_number`, `sale_type`.

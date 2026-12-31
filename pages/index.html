@@ -31,6 +31,7 @@
                                 <li><hr class="dropdown-divider"></li>
                                 <li><h6 class="dropdown-header">Restaurante</h6></li>
                                 <li><a class="dropdown-item" href="#" id="btn-print-recibo"><i class="bi bi-receipt me-2"></i>Recibo</a></li>
+                                <li><a class="dropdown-item" href="#" id="btn-print-recibo-detallado"><i class="bi bi-receipt-cutoff me-2"></i>Recibo detallado</a></li>
                                 <li><a class="dropdown-item" href="#" id="btn-print-ticket"><i class="bi bi-ticket-perforated me-2"></i>Ticket simple</a></li>
                                 <li><a class="dropdown-item" href="#" id="btn-print-comanda"><i class="bi bi-journal-text me-2"></i>Comanda</a></li>
                                 <li><a class="dropdown-item" href="#" id="btn-print-recibo-comanda"><i class="bi bi-receipt me-2"></i>Recibo + comanda</a></li>
@@ -502,6 +503,30 @@
                         { "product": "Coca cola 1 lt.",      "quantity": 1, "total": 10 }
                     ]
                 }, 'Enviando recibo...');
+            });
+
+            document.getElementById('btn-print-recibo-detallado').addEventListener('click', function() {
+                sendPrintRequest({
+                    "template": "recibo_detallado",
+                    "company_name": "DesarrolloCreativo",
+                    "logo_url": "https://restaurantesweb.com/img/brand/logo-512.png",
+                    "branch_name": "Casa Matriz",
+                    "branch_address": "Av. 6 de Agosto #120",
+                    "branch_phone": "70000001",
+                    "branch_city": "Trinidad",
+                    "sale_number": "001",
+                    "sale_type": "Mesa",
+                    "table_number": 5,
+                    "customer": "Juan Perez",
+                    "payment_type": "Efectivo",
+                    "discount": 0,
+                    "employee": "Carlos",
+                    "details": [
+                        { "product": "Pollo económico",      "quantity": 1, "total": 12 },
+                        { "product": "Hamburguesa completa", "quantity": 2, "total": 24 },
+                        { "product": "Coca cola 1 lt.",      "quantity": 1, "total": 10 }
+                    ]
+                }, 'Enviando recibo detallado...');
             });
 
             document.getElementById('btn-print-ticket').addEventListener('click', function() {

@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.5.0 — 2026-12-30
+
+### Agregado
+- Plantillas `recibo_detallado` y `recibo_detallado_comanda` (RestaurantesWeb ISSUE-225): logo del negocio, dirección, teléfono y ciudad de la sucursal, y la leyenda "Este recibo no es un documento fiscal". Si el logo no se puede descargar, el recibo sale sin él.
+- Botón de prueba "Recibo detallado".
+
+### Compatibilidad
+- Las demás plantillas salen igual que en v1.4.0. PrintPOS Android todavía no tiene las nuevas.
+
 ## v1.4.0 — 2026-12-14
 
 ### Agregado

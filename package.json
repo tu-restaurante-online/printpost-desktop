@@ -1,6 +1,6 @@
 {
   "name": "print-pos",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Servicio  para imprimir en impresora térmica desde petición http.",
   "main": "main.js",
   "scripts": {
@@ -40,6 +40,7 @@
     "escpos": "^3.0.0-alpha.6",
     "escpos-network": "^3.0.0-alpha.5",
     "escpos-usb": "^3.0.0-alpha.4",
-    "express": "^4.21.2"
+    "express": "^4.21.2",
+    "pngjs": "^3.4.0"
   }
 }
